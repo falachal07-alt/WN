@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WI&YAN | Solution Digital Premium</title>
+    <!-- Framework & Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav class="fixed w-full z-50 px-6 py-4">
+        <div class="nav-container max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="logo-text text-2xl font-extrabold flex items-center gap-2 cursor-pointer" onclick="navigateTo('main-page')">
+                <span class="logo-box">W</span>
+                WI<span class="text-apple">&</span>YAN
+            </div>
+            <div class="hidden md:flex items-center space-x-8 font-bold text-emerald-900">
+                <a href="#" onclick="navigateTo('main-page')" class="nav-link">Beranda</a>
+                <a href="#" onclick="navigateTo('design-page')" class="nav-link">Desain</a>
+                <a href="#" onclick="navigateTo('bundle-page')" class="nav-bundle-tag">Paket Lengkap</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HALAMAN UTAMA -->
+    <main id="main-page" class="animate-fade">
+        <section class="hero-section text-white pt-40 pb-32 px-6 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                    Selamat Datang di WI&YAN Solution<br>
+                    <span class="text-apple-bright">Kami Berikan Yang Terbaik Untuk Anda.</span>
+                </h1>
+                <p class="hero-subtext text-xl mb-10">
+                    Solusi digital All-in-One: Domain, Hosting, dan Desain Website yang memanjakan mata pelanggan Anda.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="navigateTo('bundle-page')" class="btn-primary px-8 py-4 rounded-2xl font-extrabold text-lg">Cek Paket Lengkap</button>
+                    <button onclick="navigateTo('design-page')" class="btn-outline px-8 py-4 rounded-2xl font-extrabold text-lg">Lihat Katalog Desain</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kartu Layanan -->
+        <section class="max-w-7xl mx-auto px-6 -mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-card p-8 rounded-3xl text-center">
+                <div class="icon-box bg-emerald-light text-emerald-dark">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 class="text-xl font-bold text-emerald-900 mb-2">Cari Domain</h3>
+                <p class="text-slate-600 text-sm mb-6">Amankan identitas brand Anda dengan domain premium.</p>
+                <button onclick="openOrderModal('Layanan Domain')" class="btn-secondary">pesan</button>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl text-center">
+                <div class="icon-box bg-apple-light text-apple-dark">
+                    <i class="fas fa-server"></i>
+                </div>
+                <h3 class="text-xl font-bold text-emerald-900 mb-2">Cloud Hosting</h3>
+                <p class="text-slate-600 text-sm mb-6">Server NVMe dengan kecepatan akses kilat untuk bisnis Anda.</p>
+                <button onclick="openOrderModal('Layanan Hosting')" class="btn-secondary">Pesan</button>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl text-center border-b-4 border-b-apple">
+                <div class="icon-box bg-emerald-dark text-apple">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3 class="text-xl font-bold text-emerald-900 mb-2">Desain UI/UX</h3>
+                <p class="text-slate-600 text-sm mb-6">Visual modern yang responsif dan dirancang untuk konversi.</p>
+                <button onclick="navigateTo('design-page')" class="btn-secondary">Katalog Desain</button>
+            </div>
+
+            <div class="special-card p-8 rounded-3xl text-center text-white shadow-xl relative overflow-hidden group">
+                <div class="bg-icon-overlay"><i class="fas fa-leaf"></i></div>
+                <h3 class="text-xl font-bold mb-2">Elite Bundle</h3>
+                <p class="text-emerald-200 text-sm mb-6 italic">Terima Beres: Domain + Hosting + Desain.</p>
+                <button onclick="navigateTo('bundle-page')" class="btn-primary w-full py-3">Pilih Paket</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- HALAMAN DESAIN -->
+    <main id="design-page" class="pt-32 px-6 pb-20 hidden-page max-w-7xl mx-auto">
+        <h2 class="section-title">Pilihan Gaya Desain</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="price-card">
+                <h3>Starter Green</h3>
+                <div class="price">499rb</div>
+                <button onclick="openOrderModal('Design-Starter')" class="btn-secondary w-full py-4">Pilih Starter Green</button>
+            </div>
+            <div class="price-card featured">
+                <h3>Business Apple</h3>
+                <div class="price">1.4jt</div>
+                <button onclick="openOrderModal('Design-Business')" class="btn-primary w-full py-4">Pilih Business Apple</button>
+            </div>
+            <div class="price-card">
+                <h3>Elite Olive</h3>
+                <div class="price">2.9jt</div>
+                <button onclick="openOrderModal('Design-Elite')" class="btn-secondary w-full py-4">Pilih Elite Olive</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- HALAMAN PAKET LENGKAP -->
+    <main id="bundle-page" class="pt-32 px-6 pb-20 hidden-page max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="price-card border-top-emerald">
+                <h3>Portofolio</h3>
+                <p class="price">999k</p>
+                <button onclick="openOrderModal('Paket-Portofolio')" class="btn-secondary w-full py-4">Pilih Portofolio</button>
+            </div>
+            <div class="price-card-dark featured-dark">
+                <div class="badge">REKOMENDASI</div>
+                <h3>Business Suite</h3>
+                <p class="price-apple">2.4jt</p>
+                <button onclick="openOrderModal('Paket-Bisnis')" class="btn-primary w-full py-4">Pilih Business Suite</button>
+            </div>
+            <div class="price-card border-top-emerald">
+                <h3>Enterprise</h3>
+                <p class="price">4.9jt</p>
+                <button onclick="openOrderModal('Paket-Enterprise')" class="btn-secondary w-full py-4">Pilih Enterprise</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL ORDER -->
+    <div id="modal-order" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-line"></div>
+            <div class="flex justify-between items-center mb-8">
+                <h4 class="text-2xl font-extrabold text-emerald-900">Konfirmasi Data</h4>
+                <button onclick="closeOrderModal()" class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="pkg-info mb-8">Pilihan: <span id="pkg-name"></span></p>
+            
+            <form id="orderForm" onsubmit="handleFinalSubmit(event)" class="space-y-5">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="cust_name" required placeholder="Siapa nama Anda?">
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp</label>
+                    <input type="tel" id="cust_wa" required placeholder="08xxxxxxxxxx">
+                </div>
+                <button type="submit" class="btn-primary btn-submit w-full py-5">
+                    Konfirmasi Pesanan <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-emerald-950 text-white py-16 px-6 text-center mt-20">
+        <div class="footer-logo">WI<span>&</span>YAN</div>
+        <p class="footer-tagline">"Transformasi Digital dengan Akar yang Kuat."</p>
+        <p class="footer-copy">&copy; 2025 WI&YAN Digital Solution</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
