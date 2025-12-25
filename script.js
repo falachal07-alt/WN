@@ -3,7 +3,7 @@
  */
 
 // 1. ISI ALAMAT FILE ADMIN ANDA DI SINI
-const TARGET_REDIRECT_URL = "admin.html";window.location.href = `admin.html?name=${encodeURIComponent(n)}&wa=${encodeURIComponent(w)}&pkg=${encodeURIComponent(currentPkg)}`;
+const TARGET_REDIRECT_URL = "https://falachal07-alt.github.io/adminWN/";
 
 let selectedPackageName = "";
 
